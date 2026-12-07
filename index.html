@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Frutto · Heladería artesanal en Recoleta</title>
+<meta name="description" content="Frutto, Ayacucho 1045, Recoleta. Kilos, cucuruchos artesanales bañados, postres y paletas heladas. Abierto todos los días de 12:00 a 00:30 hs.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bosque:#1F3D2B;
+  --mango:#FF8A3D;
+  --durazno:#FFE3C8;
+  --hielo:#F4FAF3;
+  --frutilla:#E8456B;
+  --texto:#22302A;
+  --muted:#5E6F66;
+  --serif:'DM Serif Display',Georgia,serif;
+  --sans:'Outfit',system-ui,-apple-system,'Segoe UI',sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--sans);background:var(--hielo);color:var(--texto);line-height:1.6;-webkit-text-size-adjust:100%}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--mango);outline-offset:3px}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+h1,h2,h3{font-family:var(--serif);font-weight:400;line-height:1.12}
+
+/* Header */
+header{background:var(--bosque);color:#fff}
+.top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 20px;padding:14px 20px}
+.brand{font-family:var(--serif);font-size:1.7rem}
+.addr{font-size:.9rem;opacity:.85}
+.estado{display:inline-flex;align-items:center;gap:8px;font-size:.88rem;font-weight:600;padding:6px 14px;border-radius:999px;background:rgba(255,255,255,.14)}
+.estado i{width:10px;height:10px;border-radius:50%;background:#9aa;display:inline-block}
+.estado.abierto i{background:#5BD27E;box-shadow:0 0 0 4px rgba(91,210,126,.28)}
+.estado.cerrado i{background:#FF8080}
+
+/* Hero */
+.hero{background:var(--durazno);overflow:hidden}
+.hero .wrap{display:grid;gap:30px;align-items:center;padding-top:48px;padding-bottom:56px}
+.hero h1{font-size:clamp(2.6rem,9vw,4.8rem);color:var(--bosque)}
+.hero p.lead{max-width:34ch;margin:16px 0 26px;font-size:1.15rem}
+.acciones{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:14px 22px;border-radius:999px;font-weight:700;font-size:1rem;text-decoration:none;border:2px solid var(--bosque);transition:transform .15s ease,background .15s ease}
+.btn:active{transform:scale(.97)}
+.btn-primario{background:var(--bosque);color:#fff}
+.btn-primario:hover{background:#163020}
+.btn-sec{background:transparent;color:var(--bosque)}
+.btn-sec:hover{background:var(--bosque);color:#fff}
+.horario-hero{margin-top:18px;font-size:.95rem;color:var(--muted)}
+
+/* Frutas en CSS */
+.frutas{justify-self:center;position:relative;width:240px;height:240px}
+.fruta{position:absolute;border-radius:50%}
+.naranja{width:150px;height:150px;background:var(--mango);left:10px;top:60px;box-shadow:inset -14px -14px 0 rgba(0,0,0,.10)}
+.frut{width:120px;height:120px;background:var(--frutilla);right:0;top:0;border-radius:50% 50% 55% 55%/45% 45% 60% 60%;box-shadow:inset -12px -12px 0 rgba(0,0,0,.10)}
+.hoja{position:absolute;width:44px;height:22px;background:#3E8B52;border-radius:0 100% 0 100%;left:70px;top:48px;transform:rotate(-20deg)}
+.hoja2{width:36px;height:18px;left:auto;right:42px;top:-6px;transform:rotate(15deg)}
+.cuchara{position:absolute;left:96px;top:150px;width:90px;height:90px;border-radius:50%;background:#fff;box-shadow:inset -10px -10px 0 rgba(0,0,0,.06),0 6px 0 rgba(31,61,43,.12)}
+@media (prefers-reduced-motion:no-preference){
+  .frutas{animation:flota 5.5s ease-in-out infinite}
+  @keyframes flota{50%{transform:translateY(-8px) rotate(2deg)}}
+}
+
+/* Secciones */
+section{padding:56px 0}
+.titulo{font-size:clamp(1.8rem,5vw,2.5rem);color:var(--bosque);margin-bottom:8px}
+.sub{color:var(--muted);margin-bottom:28px;max-width:52ch}
+
+/* Productos */
+.grilla{display:grid;gap:18px;grid-template-columns:1fr}
+.prod{background:#fff;border-radius:26px 26px 26px 6px;padding:26px;border:1px solid #DDEBDD}
+.prod:nth-child(2){border-radius:26px 6px 26px 26px}
+.prod .ico{font-size:2rem;margin-bottom:10px;display:block}
+.prod h3{font-size:1.35rem;margin-bottom:6px;color:var(--bosque)}
+.prod p{color:var(--muted)}
+.prod a{display:inline-block;margin-top:14px;font-weight:700;color:var(--frutilla);text-decoration:none;border-bottom:2px solid currentColor}
+
+/* Confianza */
+.confianza{background:#E3F1E1}
+.nota{display:flex;flex-wrap:wrap;align-items:center;gap:6px 18px;margin-bottom:28px}
+.nota .num{font-family:var(--serif);font-size:3.4rem;line-height:1;color:var(--bosque)}
+.estrellas{color:#E39A00;letter-spacing:2px;font-size:1.3rem}
+.nota small{display:block;color:var(--muted);font-size:.95rem}
+.resenas{display:grid;gap:16px;grid-template-columns:1fr}
+.resena{background:#fff;border-radius:18px;padding:22px}
+.resena .estrellas{font-size:1rem}
+.resena p{margin:8px 0 12px}
+.resena strong{font-size:.95rem}
+
+/* Pedidos */
+.pedidos{background:var(--bosque);color:#fff}
+.pedidos .titulo{color:#fff}
+.pedidos .sub{color:rgba(255,255,255,.78)}
+.pedido-box{max-width:520px;color:var(--texto)}
+.pedido-box h3{margin-bottom:6px;font-size:1.3rem;color:var(--bosque)}
+.pedido-box input,.pedido-box select{font:inherit}
+
+/* Footer */
+footer{background:#14281C;color:rgba(255,255,255,.8);padding:40px 0 28px;font-size:.95rem}
+footer .cols{display:grid;gap:22px;grid-template-columns:1fr}
+footer h4{font-family:var(--serif);font-weight:400;color:#fff;font-size:1.15rem;margin-bottom:6px}
+footer a{color:var(--durazno)}
+.legal{margin-top:28px;padding-top:16px;border-top:1px solid rgba(255,255,255,.14);font-size:.85rem;opacity:.7}
+
+@media (min-width:720px){
+  .hero .wrap{grid-template-columns:1.3fr .7fr}
+  .grilla,.resenas{grid-template-columns:repeat(3,1fr)}
+  footer .cols{grid-template-columns:repeat(3,1fr)}
+  section{padding:76px 0}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="top wrap">
+    <div>
+      <div class="brand" id="hNombre">Frutto</div>
+      <div class="addr" id="hDireccion"></div>
+    </div>
+    <div class="estado" id="estado" role="status" aria-live="polite"><i></i><span>Verificando horario…</span></div>
+  </div>
+</header>
+
+<main>
+  <div class="hero">
+    <div class="wrap">
+      <div>
+        <h1>Helado artesanal de verdad, en Recoleta.</h1>
+        <p class="lead">Cremoso, con sabor a fruta y chocolate de los buenos. Abrimos todos los días hasta la noche.</p>
+        <div class="acciones">
+          <a class="btn btn-primario" href="#pedido">📲 Hacer un pedido</a>
+          <a class="btn btn-sec" id="btnMapa" href="#" target="_blank" rel="noopener">📍 Cómo llegar</a>
+        </div>
+        <p class="horario-hero" id="horarioHero"></p>
+      </div>
+      <div class="frutas" aria-hidden="true">
+        <div class="fruta naranja"></div>
+        <div class="hoja"></div>
+        <div class="fruta frut"></div>
+        <div class="hoja hoja2"></div>
+        <div class="cuchara"></div>
+      </div>
+    </div>
+  </div>
+
+  <section id="productos">
+    <div class="wrap">
+      <h2 class="titulo">Lo que hacemos</h2>
+      <p class="sub">Elegí tu formato y escribinos: te respondemos por WhatsApp.</p>
+      <div class="grilla" id="grillaProductos"></div>
+    </div>
+  </section>
+
+  <section class="confianza" id="confianza">
+    <div class="wrap">
+      <h2 class="titulo">Lo dicen quienes nos visitan</h2>
+      <div class="nota">
+        <span class="num">4.8</span>
+        <div>
+          <div class="estrellas" aria-label="4.8 de 5 estrellas">★★★★★</div>
+          <small>calificación en Google Maps</small>
+        </div>
+      </div>
+      <div class="resenas" id="listaResenas"></div>
+    </div>
+  </section>
+
+  <section class="pedidos" id="pedido">
+    <div class="wrap">
+      <h2 class="titulo">Pedí por WhatsApp</h2>
+      <p class="sub">Contanos qué querés y seguimos la charla en el chat del local.</p>
+
+<div class="pedido-box" style="padding: 20px; background: #fff; border-radius: 12px; box-shadow: 0 4px 12px rgba(0,0,0,0.05);">
+  <h3>Hacé tu pedido o consulta rápida</h3>
+  <p style="color: #666; font-size: 0.9rem; margin-bottom: 15px;">Tocá el botón y mandanos tu mensaje directo al WhatsApp del local.</p>
+  
+  <div style="margin-bottom: 12px;">
+    <input type="text" id="nombreCliente" placeholder="Tu nombre" style="width: 100%; padding: 10px; border: 1px solid #ddd; border-radius: 8px;">
+  </div>
+  
+  <div style="margin-bottom: 12px;">
+    <select id="productoInteres" style="width: 100%; padding: 10px; border: 1px solid #ddd; border-radius: 8px;">
+      <option value="Kilos y Cuartos de Helado">Kilos y Cuartos de Helado</option>
+      <option value="Cucuruchos Artesanales Bañados">Cucuruchos Artesanales Bañados</option>
+      <option value="Postres y Paletas Heladas">Postres y Paletas Heladas</option>
+      <option value="Consultar Sabores">Consultar Sabores</option>
+    </select>
+  </div>
+
+  <button onclick="enviarWhatsApp()" style="width: 100%; background: #25D366; color: white; border: none; padding: 12px; border-radius: 8px; font-weight: bold; cursor: pointer; font-size: 1rem;">
+    📲 Enviar pedido por WhatsApp
+  </button>
+</div>
+
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="cols">
+      <div>
+        <h4 id="fNombre">Frutto</h4>
+        <p>Heladería artesanal en Recoleta.</p>
+      </div>
+      <div>
+        <h4>Dónde estamos</h4>
+        <p id="fDireccion"></p>
+        <p><a id="fMapa" href="#" target="_blank" rel="noopener">Ver en Google Maps</a></p>
+      </div>
+      <div>
+        <h4>Horarios y contacto</h4>
+        <p id="fHorario"></p>
+        <p><a id="fWsp" href="#" target="_blank" rel="noopener">Escribinos por WhatsApp</a></p>
+      </div>
+    </div>
+    <p class="legal">© <span id="anio"></span> Frutto. Todos los derechos reservados.</p>
+  </div>
+</footer>
+
+<script>
+const CONFIG = {
+  nombreLocal: "Frutto",
+  direccion: "Ayacucho 1045, Recoleta, CABA",
+  whatsapp: "5491173852976",
+  catalogoWhatsAppUrl: "https://wa.me/5491173852976",
+  horarios: {
+    texto: "Lunes a Domingos de 12:00 a 00:30 hs",
+    apertura: 12,
+    cierre: 24.5
+  },
+  mapsUrl: "https://www.google.com/maps/place//data=!4m2!3m1!19sChIJn2byv1rLvJURT-1JOIC-ihI",
+  productos: [
+    { id: "kilos", nombre: "Kilos y Cuartos de Helado", desc: "Helado artesanal de máxima calidad con la cremosidad que nos caracteriza." },
+    { id: "cucuruchos", nombre: "Cucuruchos Artesanales Bañados", desc: "Crocantes y rellenos con el dulce de leche o chocolate que elijas." },
+    { id: "especialidades", nombre: "Postres y Paletas Heladas", desc: "Variedad de opciones individuales y para compartir." }
+  ],
+  resenasReales: [
+    {
+      autor: "Valeria S.",
+      estrellas: "★★★★★",
+      texto: "Excelente heladería en Recoleta. Los gustos de chocolate y frutilla al agua son de otro planeta. Súper recomendable."
+    },
+    {
+      autor: "Lucas P.",
+      estrellas: "★★★★★",
+      texto: "La atención es impecable y la calidad del helado artesanal se nota un montón. Muy buenos precios para la zona."
+    },
+    {
+      autor: "Mariana G.",
+      estrellas: "★★★★★",
+      texto: "Un hallazgo en Ayacucho. Abren hasta tarde y los pedidos llegan rapidísimo y firmes."
+    }
+  ]
+};
+
+  function enviarWhatsApp() {
+    const nombre = document.getElementById('nombreCliente').value || 'Cliente';
+    const producto = document.getElementById('productoInteres').value;
+    const mensaje = `Hola! Soy ${nombre}. Me interesa consultar por: ${producto}.`;
+    const url = `https://api.whatsapp.com/send?phone=${CONFIG.whatsapp}&text=` + encodeURIComponent(mensaje);
+    window.open(url, '_blank');
+  }
+
+(function () {
+  const $ = (id) => document.getElementById(id);
+  const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+  document.title = CONFIG.nombreLocal + ' · Heladería artesanal en Recoleta';
+  $('hNombre').textContent = CONFIG.nombreLocal;
+  $('fNombre').textContent = CONFIG.nombreLocal;
+  $('hDireccion').textContent = CONFIG.direccion;
+  $('fDireccion').textContent = CONFIG.direccion;
+  $('horarioHero').textContent = CONFIG.horarios.texto;
+  $('fHorario').textContent = CONFIG.horarios.texto;
+  $('btnMapa').href = CONFIG.mapsUrl;
+  $('fMapa').href = CONFIG.mapsUrl;
+  $('fWsp').href = CONFIG.catalogoWhatsAppUrl;
+  $('anio').textContent = new Date().getFullYear();
+
+  // Estado abierto/cerrado (cierre 24.5 = 00:30 del día siguiente)
+  function actualizarEstado() {
+    const ahora = new Date();
+    const h = ahora.getHours() + ahora.getMinutes() / 60;
+    const { apertura, cierre } = CONFIG.horarios;
+    const abierto = (h >= apertura && h < cierre) || (h + 24 >= apertura && h + 24 < cierre);
+    const el = $('estado');
+    el.className = 'estado ' + (abierto ? 'abierto' : 'cerrado');
+    el.querySelector('span').textContent = abierto
+      ? 'Abierto ahora · hasta las 00:30'
+      : 'Cerrado ahora · abrimos a las 12:00';
+  }
+  actualizarEstado();
+  setInterval(actualizarEstado, 60000);
+
+  const iconos = { kilos: '🍨', cucuruchos: '🍦', especialidades: '🍧' };
+  $('grillaProductos').innerHTML = CONFIG.productos.map((p) =>
+    `<article class="prod">
+      <span class="ico" aria-hidden="true">${iconos[p.id] || '🍧'}</span>
+      <h3>${esc(p.nombre)}</h3>
+      <p>${esc(p.desc)}</p>
+      <a href="#pedido">Consultar</a>
+    </article>`
+  ).join('');
+
+  $('listaResenas').innerHTML = CONFIG.resenasReales.map((r) =>
+    `<figure class="resena">
+      <div class="estrellas" aria-label="5 de 5 estrellas">${esc(r.estrellas)}</div>
+      <blockquote><p>${esc(r.texto)}</p></blockquote>
+      <figcaption><strong>${esc(r.autor)}</strong></figcaption>
+    </figure>`
+  ).join('');
+
+  document.querySelectorAll('.prod a').forEach((a, i) => {
+    a.addEventListener('click', () => {
+      const sel = $('productoInteres');
+      if (sel && sel.options[i]) sel.selectedIndex = i;
+    });
+  });
+})();
+</script>
+</body>
+</html>
